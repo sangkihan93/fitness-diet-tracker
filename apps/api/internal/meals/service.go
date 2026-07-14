@@ -39,3 +39,11 @@ func (s *Service) CreateMealLog(ctx context.Context, mealLog MealLog) (MealLog, 
 
 	return s.repository.Create(ctx, mealLog)
 }
+
+func (s *Service) FindMealLogsByUserID(ctx context.Context, userID string) ([]MealLog, error) {
+	if strings.TrimSpace(userID) == "" {
+		return []MealLog{}, errors.New("user id is required")
+	}
+
+	return s.repository.FindByUserID(ctx, userID)
+}
