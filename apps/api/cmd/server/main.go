@@ -7,6 +7,7 @@ import (
 
 	"github.com/sangkihan93/fitness-diet-tracker/apps/api/internal/exercises"
 	"github.com/sangkihan93/fitness-diet-tracker/apps/api/internal/health"
+	"github.com/sangkihan93/fitness-diet-tracker/apps/api/internal/meals"
 )
 
 func main() {
@@ -27,6 +28,21 @@ func main() {
 			exerciseHandler.CreateExerciseLog(w, r)
 		case http.MethodGet:
 			exerciseHandler.FindExerciseLogsByUserID(w, r)
+		default:
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		}
+	})
+
+	mealRepository := meals.NewInMemoryRepository()
+	mealService := meals.NewService(mealRepository)
+	mealHandler := meals.NewHandler(mealService)
+
+	mux.HandleFunc("/api/meals", func(w http.ResponseWriter, r *http.Request) {
+		switch r.Method {
+		case http.MethodPost:
+			mealHandler.CreateMealLog(w, r)
+		case http.MethodGet:
+			mealHandler.FindMealLogsByUserID(w, r)
 		default:
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
 		}

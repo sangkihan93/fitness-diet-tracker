@@ -67,6 +67,11 @@ func (h *Handler) CreateExerciseLog(w http.ResponseWriter, r *http.Request) {
 }
 
 func (h *Handler) FindExerciseLogsByUserID(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodGet {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
 	userID := r.URL.Query().Get("user_id")
 
 	logs, err := h.service.FindExerciseLogsByUserID(r.Context(), userID)
